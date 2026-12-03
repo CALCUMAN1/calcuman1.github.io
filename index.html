@@ -206,7 +206,8 @@
     const sendBtn = document.getElementById("send-btn");
     const clearBtn = document.getElementById("clear-btn");
 
-    const MODEL_URL = "https://huggingface.co/CALCUMAN1/CalcuAI/tree/main/CalcuAI.gguf";
+    // /resolve/main/ is the direct binary download link for your exact repo:
+    const MODEL_URL = "https://huggingface.co/CALCUMAN1/CalcuAI/resolve/main";
     const SYSTEM_PROMPT = "You are CalcuAI, a helpful, sharp, and concise AI assistant.";
 
     let chatHistory = [{ role: "system", content: SYSTEM_PROMPT }];
@@ -232,14 +233,14 @@
     async function initModel() {
       try {
         statusText.textContent = "Importing wllama library...";
-        const { Wllama } = await import("https://jsdelivr.net");
+        const { Wllama } = await import("https://esm.sh");
 
         statusText.textContent = "Initializing WebAssembly worker...";
         wllama = new Wllama({
-          default: "https://cdn.jsdelivr.net/npm/@wllama/wllama@3.6.1/src/wasm/wllama.wasm",
+          default: "https://unpkg.com",
         });
 
-        statusText.textContent = "Starting download from Hugging Face...";
+        statusText.textContent = "Downloading CalcuAI.gguf from Hugging Face...";
         await wllama.loadModelFromUrl(MODEL_URL, {
           progressCallback: ({ loaded, total }) => {
             if (total > 0) {
