@@ -214,7 +214,7 @@ async function startViewer() {
 /* ---------- CalcuAI ---------- */
 const MODEL_URL = 'https://huggingface.co/CALCUMAN1/CalcuAI/resolve/main/CalcuAI.gguf';
 const WLLAMA_URL = 'https://cdn.jsdelivr.net/npm/@wllama/wllama@3.6.1/esm/index.js';
-const WASM_URL = 'https://cdn.jsdelivr.net/npm/@wllama/wllama@3.6.1/esm/wasm-from-cdn.js';
+const WASM_URL = 'https://cdn.jsdelivr.net/npm/@wllama/wllama@3.6.1/esm/wasm/wllama.wasm';
 
 const $ = id => document.getElementById(id);
 const log = $('log'), input = $('input'), sendBtn = $('send'), stopBtn = $('stop'), loadBtn = $('loadBtn');
@@ -230,8 +230,8 @@ function addBubble(role, text) {
 loadBtn.onclick = async () => {
   loadBtn.disabled = true; setErr(''); $('prog').hidden = false; $('status').textContent = 'Starting…';
   try {
-    const [{ Wllama }, wasm] = await Promise.all([import(WLLAMA_URL), import(WASM_URL)]);
-    wllama = new Wllama(wasm.default);
+    const { Wllama } = await import(WLLAMA_URL);
+    wllama = new Wllama({ default: WASM_URL });
     await wllama.loadModelFromUrl(MODEL_URL, {
       n_ctx: 2048,
       progressCallback: ({ loaded, total }) => {
