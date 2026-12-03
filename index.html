@@ -182,7 +182,7 @@
   </header>
 
   <div id="loader-banner">
-    <div id="status-text">Initializing CalcuAI engine...</div>
+    <div id="status-text">Loading WebAssembly engine...</div>
     <div class="progress-track"><div id="progress-fill"></div></div>
   </div>
 
@@ -198,17 +198,6 @@
   </footer>
 
   <script type="module">
-    import { Wllama } from "https://jsdelivr.net";
-
-    const MODEL_URL = "https://huggingface.co";
-
-    const SYSTEM_PROMPT = "You are CalcuAI, a helpful, sharp, and concise AI assistant.";
-
-    const CONFIG_PATHS = {
-      "single-thread/wllama.wasm": "https://jsdelivr.net",
-      "multi-thread/wllama.wasm": "https://jsdelivr.net",
-    };
-
     const statusText = document.getElementById("status-text");
     const progressFill = document.getElementById("progress-fill");
     const loaderBanner = document.getElementById("loader-banner");
@@ -217,10 +206,28 @@
     const sendBtn = document.getElementById("send-btn");
     const clearBtn = document.getElementById("clear-btn");
 
+    function showError(msg) {
+      statusText.style.color = "#f87171";
+      statusText.textContent = msg;
+      progressFill.style.width = "100%";
+      progressFill.style.background = "#ef4444";
+    }
+
+    window.addEventListener("error", (e) => showError(`Script error: ${e.message}`));
+    window.addEventListener("unhandledrejection", (e) => showError(`Error: ${e.reason?.message || e.reason}`));
+
+    import { Wllama } from "https://cdn.jsdelivr.net/npm/@wllama/wllama@3.6.1/esm/index.js";
+
+    const MODEL_URL = "https://huggingface.co";
+    const SYSTEM_PROMPT = "You are CalcuAI, a helpful, sharp, and concise AI assistant.";
+
+    const CONFIG_PATHS = {
+      default: "https://cdn.jsdelivr.net/npm/@wllama/wllama@3.6.1/src/wasm/wllama.wasm",
+    };
+
     let chatHistory = [{ role: "system", content: SYSTEM_PROMPT }];
     let isGenerating = false;
-
-    const wllama = new Wllama(CONFIG_PATHS);
+    let wllama;
 
     function appendMessage(role, text) {
       const div = document.createElement("div");
@@ -233,25 +240,32 @@
 
     async function initModel() {
       try {
+        statusText.textContent = "Connecting to Hugging Face...";
+        wllama = new Wllama(CONFIG_PATHS);
+
         await wllama.loadModelFromUrl(MODEL_URL, {
           progressCallback: ({ loaded, total }) => {
             if (total > 0) {
               const pct = Math.round((loaded / total) * 100);
               const mbLoaded = (loaded / 1048576).toFixed(0);
               const mbTotal = (total / 1048576).toFixed(0);
-              statusText.textContent = `Downloading CalcuAI (${mbLoaded} MB / ${mbTotal} MB) — ${pct}% (cached after first visit)`;
+              statusText.textContent = `Downloading CalcuAI (${mbLoaded} MB / ${mbTotal} MB) — ${pct}%`;
               progressFill.style.width = `${pct}%`;
+            } else {
+              const mbLoaded = (loaded / 1048576).toFixed(0);
+              statusText.textContent = `Downloading CalcuAI (${mbLoaded} MB)...`;
             }
           },
         });
-        statusText.textContent = "CalcuAI ready.";
+
+        statusText.style.color = "#4ade80";
+        statusText.textContent = "CalcuAI ready!";
         setTimeout(() => { loaderBanner.style.display = "none"; }, 1200);
         input.disabled = false;
         sendBtn.disabled = false;
         input.focus();
       } catch (err) {
-        statusText.textContent = `Error loading model: ${err.message}. Verify that https://huggingface.co is public and contains CalcuAI.gguf.`;
-        progressFill.style.background = "#ef4444";
+        showError(`Failed to load: ${err.message}`);
       }
     }
 
