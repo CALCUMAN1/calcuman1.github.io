@@ -216,13 +216,13 @@
     window.addEventListener("error", (e) => showError(`Script error: ${e.message}`));
     window.addEventListener("unhandledrejection", (e) => showError(`Error: ${e.reason?.message || e.reason}`));
 
-    import { Wllama } from "https://cdn.jsdelivr.net/npm/@wllama/wllama@3.6.1/esm/index.js";
+    import { Wllama } from "https://jsdelivr.net";
 
     const MODEL_URL = "https://huggingface.co";
     const SYSTEM_PROMPT = "You are CalcuAI, a helpful, sharp, and concise AI assistant.";
 
     const CONFIG_PATHS = {
-      default: "https://cdn.jsdelivr.net/npm/@wllama/wllama@3.6.1/src/wasm/wllama.wasm",
+      default: "https://jsdelivr.net",
     };
 
     let chatHistory = [{ role: "system", content: SYSTEM_PROMPT }];
