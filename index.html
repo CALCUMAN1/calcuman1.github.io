@@ -206,28 +206,19 @@
     const sendBtn = document.getElementById("send-btn");
     const clearBtn = document.getElementById("clear-btn");
 
+    const MODEL_URL = "https://huggingface.co/CALCUMAN1/CalcuAI/tree/main/CalcuAI.gguf";
+    const SYSTEM_PROMPT = "You are CalcuAI, a helpful, sharp, and concise AI assistant.";
+
+    let chatHistory = [{ role: "system", content: SYSTEM_PROMPT }];
+    let isGenerating = false;
+    let wllama;
+
     function showError(msg) {
       statusText.style.color = "#f87171";
       statusText.textContent = msg;
       progressFill.style.width = "100%";
       progressFill.style.background = "#ef4444";
     }
-
-    window.addEventListener("error", (e) => showError(`Script error: ${e.message}`));
-    window.addEventListener("unhandledrejection", (e) => showError(`Error: ${e.reason?.message || e.reason}`));
-
-    import { Wllama } from "https://jsdelivr.net";
-
-    const MODEL_URL = "https://huggingface.co";
-    const SYSTEM_PROMPT = "You are CalcuAI, a helpful, sharp, and concise AI assistant.";
-
-    const CONFIG_PATHS = {
-      default: "https://jsdelivr.net",
-    };
-
-    let chatHistory = [{ role: "system", content: SYSTEM_PROMPT }];
-    let isGenerating = false;
-    let wllama;
 
     function appendMessage(role, text) {
       const div = document.createElement("div");
@@ -240,9 +231,15 @@
 
     async function initModel() {
       try {
-        statusText.textContent = "Connecting to Hugging Face...";
-        wllama = new Wllama(CONFIG_PATHS);
+        statusText.textContent = "Importing wllama library...";
+        const { Wllama } = await import("https://jsdelivr.net");
 
+        statusText.textContent = "Initializing WebAssembly worker...";
+        wllama = new Wllama({
+          default: "https://cdn.jsdelivr.net/npm/@wllama/wllama@3.6.1/src/wasm/wllama.wasm",
+        });
+
+        statusText.textContent = "Starting download from Hugging Face...";
         await wllama.loadModelFromUrl(MODEL_URL, {
           progressCallback: ({ loaded, total }) => {
             if (total > 0) {
@@ -265,7 +262,7 @@
         sendBtn.disabled = false;
         input.focus();
       } catch (err) {
-        showError(`Failed to load: ${err.message}`);
+        showError(`Error: ${err.message || err}`);
       }
     }
 
