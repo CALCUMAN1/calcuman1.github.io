@@ -150,13 +150,6 @@
   .filelist a { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; text-decoration: none; overflow-wrap: anywhere; transition: padding .2s, background .2s; }
   .filelist a:hover { background: var(--soft); padding-left: 8px; padding-right: 8px; }
   .filelist small { color: var(--muted); white-space: nowrap; }
-  .dash { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 14px; padding: 22px 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--soft); text-decoration: none; transition: border-color .2s, transform .2s; }
-  .dash:hover { border-color: var(--text); transform: translateY(-2px); }
-  .dash strong { display: block; font-size: 1.1rem; }
-  .dash span.meta { color: var(--muted); font-size: .9rem; }
-  .dash .live { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: .9rem; white-space: nowrap; }
-  .dash .live i { width: 8px; height: 8px; border-radius: 50%; background: #2ea043; animation: pulse 1.6s ease-in-out infinite; }
-  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .3; } }
 
   /* CALCUAI */
   .chat { flex: 1; min-height: 0; width: min(760px, 100%); margin: 0 auto; display: flex; flex-direction: column; padding: 0 16px 16px; }
@@ -335,15 +328,6 @@
       <li><a href="https://github.com/CALCUMAN1/Great-Smart-Greenhouse-WIFI/blob/main/ssd1306.py" target="_blank" rel="noopener"><span>ssd1306.py</span><small>GitHub <span class="arrow">↗</span></small></a></li>
       <li><a href="https://github.com/CALCUMAN1/Great-Smart-Greenhouse-WIFI/blob/main/README.md" target="_blank" rel="noopener"><span>README.md</span><small>GitHub <span class="arrow">↗</span></small></a></li>
     </ul>
-  </section>
-
-  <section class="wrap reveal">
-    <h3>Live dashboard</h3>
-    <p class="about">Real-time sensor readings from the greenhouse, streamed to Grafana.</p>
-    <a class="dash" href="https://saiplant.grafana.net/public-dashboards/df1015cf1afd464bba2e3463885df539" target="_blank" rel="noopener">
-      <div><strong>Greenhouse dashboard</strong><span class="meta">My personal greenhouse</span></div>
-      <span class="live"><i></i>Live <span class="arrow">↗</span></span>
-    </a>
   </section>
   <footer class="foot">CALCUMAN1</footer>
 </main>
