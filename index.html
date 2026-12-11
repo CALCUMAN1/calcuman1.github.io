@@ -150,6 +150,10 @@
   .filelist a { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; text-decoration: none; overflow-wrap: anywhere; transition: padding .2s, background .2s; }
   .filelist a:hover { background: var(--soft); padding-left: 8px; padding-right: 8px; }
   .filelist small { color: var(--muted); white-space: nowrap; }
+  .dash { margin-top: 14px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--soft); }
+  .dash iframe { display: block; width: 100%; height: 720px; border: 0; }
+  .dash-note { margin: 10px 0 0; color: var(--muted); font-size: .9rem; }
+  html.mobile .dash iframe { height: 80svh; }
 
   /* CALCUAI */
   .chat { flex: 1; min-height: 0; width: min(760px, 100%); margin: 0 auto; display: flex; flex-direction: column; padding: 0 16px 16px; }
@@ -328,6 +332,17 @@
       <li><a href="https://github.com/CALCUMAN1/Great-Smart-Greenhouse-WIFI/blob/main/ssd1306.py" target="_blank" rel="noopener"><span>ssd1306.py</span><small>GitHub <span class="arrow">↗</span></small></a></li>
       <li><a href="https://github.com/CALCUMAN1/Great-Smart-Greenhouse-WIFI/blob/main/README.md" target="_blank" rel="noopener"><span>README.md</span><small>GitHub <span class="arrow">↗</span></small></a></li>
     </ul>
+  </section>
+
+  <section class="wrap reveal">
+    <h3>Live dashboard</h3>
+    <p class="about">Real-time sensor readings from the greenhouse, streamed to Grafana.</p>
+    <div class="dash">
+      <iframe src="https://saiplant.grafana.net/public-dashboards/e0ea666cca934140a8d0660dab98da36" title="Smart Greenhouse live Grafana dashboard" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    </div>
+    <div class="btnrow">
+      <a class="linkbtn" href="https://saiplant.grafana.net/public-dashboards/e0ea666cca934140a8d0660dab98da36" target="_blank" rel="noopener">Open full dashboard <span class="arrow">↗</span></a>
+    </div>
   </section>
   <footer class="foot">CALCUMAN1</footer>
 </main>
